@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinelle-ssh"
+version = "0.2.0"
+description = "Repère les attaques par mot de passe dans les journaux OpenSSH"
+readme = "README.md"
+requires-python = ">=3.9"
+
+[project.scripts]
+sentinelle = "sentinelle.__main__:main"
+
+[tool.setuptools]
+packages = ["sentinelle"]

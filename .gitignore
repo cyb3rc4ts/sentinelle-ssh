@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.log
+!exemples/auth.log
+*.gz
+*.egg-info/
+build/
+.venv/
