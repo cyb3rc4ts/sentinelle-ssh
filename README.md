@@ -5,6 +5,12 @@ Python 3.9 ou plus récent, aucune dépendance.
 
 ## Installation
 
+Avec [pipx](https://pipx.pypa.io), sans cloner le dépôt :
+
+    pipx install git+https://github.com/cyb3rc4ts/sentinelle-ssh
+
+Ou depuis les sources :
+
     python3 -m venv .venv
     . .venv/bin/activate
     pip install .
@@ -64,6 +70,15 @@ d'utilisation ou de lecture.
 - Une attaque qui change à la fois d'adresse et de compte passe sous le radar.
 - Les échecs par clé publique ne sont pas comptés.
 - Un utilisateur qui se trompe souvent peut déclencher une fausse alerte.
+
+## Surveiller en continu
+
+Cet outil analyse un journal à la demande. Pour surveiller plusieurs serveurs et bloquer
+les attaquants, voir [Sentinelle Defense](https://github.com/cyb3rc4ts/sentinelle-defense).
+
+## Licence
+
+MIT, voir `LICENSE`.
 
 ## Tests
 

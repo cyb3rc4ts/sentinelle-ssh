@@ -6,6 +6,7 @@ import sys
 import zlib
 from datetime import timedelta
 
+from . import __version__
 from .lecture import MAX_EVENEMENTS, TropDEvenements, lire
 from .regles import detecter
 
@@ -32,6 +33,7 @@ def reseau(texte):
 def lire_arguments(argv):
     p = argparse.ArgumentParser(prog="sentinelle",
                                 description="Détecte des attaques dans un journal SSH.")
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     p.add_argument("journaux", nargs="+", metavar="journal",
                    help="auth.log, fichier .gz, ou - pour l'entrée standard")
     p.add_argument("--seuil", type=entier_positif, default=5, help="échecs avant alerte")

@@ -4,13 +4,20 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sentinelle-ssh"
-version = "0.2.0"
+dynamic = ["version"]
 description = "Repère les attaques par mot de passe dans les journaux OpenSSH"
 readme = "README.md"
 requires-python = ">=3.9"
+license = {file = "LICENSE"}
+
+[project.urls]
+Repository = "https://github.com/cyb3rc4ts/sentinelle-ssh"
 
 [project.scripts]
 sentinelle = "sentinelle.__main__:cli"
 
 [tool.setuptools]
 packages = ["sentinelle"]
+
+[tool.setuptools.dynamic]
+version = {attr = "sentinelle.__version__"}
