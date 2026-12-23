@@ -4,7 +4,7 @@ import json
 import os
 import sys
 import zlib
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 from .lecture import MAX_EVENEMENTS, TropDEvenements, lire
 from .regles import detecter
@@ -60,7 +60,7 @@ def afficher(alertes, total):
         # !r neutralise les caractères de contrôle d'un nom de compte hostile
         cible = f" compte={a.compte[:64]!r}" if a.compte else ""
         source = a.ip or "plusieurs IP"
-        print(f"[{a.gravite.upper()}] {a.date:%d/%m %H:%M:%S} {source} : "
+        print(f"[{a.gravite.upper()}] {a.date.astimezone():%d/%m %H:%M:%S} {source} : "
               f"{a.regle} ({a.nombre}){cible}")
     print(f"{len(alertes)} alerte(s), {total} événement(s) analysé(s)")
 
@@ -92,7 +92,7 @@ def main(argv=None):
     try:
         if args.json:
             print(json.dumps([a._asdict() for a in alertes],
-                             default=datetime.isoformat, indent=2))
+                             default=lambda d: d.astimezone().isoformat(), indent=2))
         else:
             afficher(alertes, len(evenements))
         sys.stdout.flush()

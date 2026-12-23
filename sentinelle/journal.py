@@ -1,7 +1,7 @@
 """Lecture des journaux OpenSSH, au format syslog classique ou ISO 8601."""
 import ipaddress
 import re
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import NamedTuple
 
 # Attention : le nom de compte est choisi par l'attaquant, il peut très bien contenir
@@ -32,7 +32,7 @@ def lire_date(texte, maintenant):
         # avant Python 3.11, fromisoformat ne comprend ni "Z" ni "+0100"
         texte = re.sub(r"Z$", "+00:00", texte)
         texte = re.sub(r"([+-]\d\d)(\d\d)$", r"\1:\2", texte)
-        return datetime.fromisoformat(texte).astimezone().replace(tzinfo=None)
+        return datetime.fromisoformat(texte).astimezone(timezone.utc)
 
     # syslog ne note pas l'année : on essaie celle-ci, puis la précédente
     for annee in (maintenant.year, maintenant.year - 1):
@@ -41,7 +41,9 @@ def lire_date(texte, maintenant):
         except ValueError:
             continue  # typiquement un 29 février
         if date <= maintenant + timedelta(days=1):
-            return date
+            # en UTC, sinon le passage à l'heure d'hiver écarte d'une heure deux
+            # essais qui se suivent
+            return date.astimezone(timezone.utc)
     raise ValueError(f"date illisible : {texte}")
 
 

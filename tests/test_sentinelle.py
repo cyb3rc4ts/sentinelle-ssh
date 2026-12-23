@@ -63,6 +63,14 @@ class TestJournal(unittest.TestCase):
                  "[ Failed password for root from 203.0.113.9 port 22 ssh2]")
         self.assertEqual(analyser_ligne(ligne), [])
 
+    def test_changement_d_heure(self):
+        # 02:59:5x (été) puis 02:00:0x (hiver) : quelques secondes d'écart
+        essais = [f"59:5{i}+02:00" for i in range(3)] + [f"00:0{i}+01:00" for i in range(3)]
+        evenements = [e for heure in essais for e in analyser_ligne(
+            f"2026-10-25T02:{heure} srv sshd[7]: Failed password for root "
+            "from 203.0.113.9 port 22 ssh2")]
+        self.assertEqual(regles(evenements), ["force brute"])
+
 
 class TestRegles(unittest.TestCase):
     def test_seuil_et_fenetre(self):
