@@ -136,6 +136,18 @@ class TestCommande(unittest.TestCase):
             self.assertEqual(main([EXEMPLE]), 3)
             self.assertEqual(main([EXEMPLE, "--ignorer", "0.0.0.0/0"]), 0)
 
+    def test_sortie_qui_ne_connait_pas_les_caracteres(self):
+        ligne = ("2026-12-21T10:00:00+01:00 srv sshd[7]: Accepted password for \u0430dmin "
+                 "from 203.0.113.9 port 22 ssh2\n")
+        echec = ligne.replace("Accepted", "Failed")
+        with tempfile.TemporaryDirectory() as dossier:
+            chemin = os.path.join(dossier, "auth.log")
+            with open(chemin, "w", encoding="utf-8") as f:
+                f.write(echec * 5 + ligne)
+            sortie = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+            with contextlib.redirect_stdout(sortie):
+                self.assertEqual(main([chemin]), 3)
+
     def test_seuil_invalide(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             main([EXEMPLE, "--seuil", "0"])

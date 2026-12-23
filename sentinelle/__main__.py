@@ -67,6 +67,10 @@ def afficher(alertes, total):
 
 def main(argv=None):
     args = lire_arguments(argv)
+    # la console Windows et Git Bash ne savent pas écrire tous les caractères, et un
+    # attaquant choisit les noms de compte : on les échappe au lieu de planter
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
 
     try:
         evenements, ecartees = lire(args.journaux, args.max_evenements)
@@ -105,5 +109,12 @@ def main(argv=None):
     return 1 if alertes else 0
 
 
+def cli():
+    try:
+        sys.exit(main())
+    except KeyboardInterrupt:  # Ctrl+C pendant un "journalctl -f | sentinelle -"
+        sys.exit(130)
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    cli()
